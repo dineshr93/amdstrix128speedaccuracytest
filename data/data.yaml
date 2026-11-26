@@ -2228,3 +2228,30 @@
   mtp_generation_speed: 0
   parameter_info: 199B
   notes: ''
+- id: unsloth-inkling-2-mini-gguf-7c020e
+  name: unsloth/Inkling-2-Mini-GGUF
+  model_url: https://huggingface.co/unsloth/Inkling-2-Mini-GGUF
+  local_command: "BIN=/home/dinesh/llamacpps/us/build-hip/bin/llama-server\nMODEL=/home/dinesh/models/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_M.gguf\n\
+    MMPROJ=/home/dinesh/models/Inkling-2-Mini-GGUF/mmproj-BF16.gguf\nDRAFT=/home/dinesh/models/Inkling-2-Mini-GGUF/dspark-Inkling-2-Mini-BF16.gguf\n\
+    \nenv -u LD_LIBRARY_PATH \"$BIN\" \\\n  -m \"$MODEL\" \\\n  -mm \"$MMPROJ\" \\\
+    \n  -md \"$DRAFT\" \\\n  --spec-type draft-dspark --spec-draft-n-max 2 --n-gpu-layers-draft\
+    \ 99 \\\n  -a local-model \\\n  --host 0.0.0.0 --port 8888 \\\n  --jinja \\\n\
+    \  -ngl 999 \\\n  -c 131072 \\\n  -b 2048 -ub 1024 -t 16 -np 1 \\\n  -fa on -ctk\
+    \ q8_0 -ctv q8_0 \\\n  --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0"
+  local_commands:
+  - "BIN=/home/dinesh/llamacpps/us/build-hip/bin/llama-server\nMODEL=/home/dinesh/models/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_M.gguf\n\
+    MMPROJ=/home/dinesh/models/Inkling-2-Mini-GGUF/mmproj-BF16.gguf\nDRAFT=/home/dinesh/models/Inkling-2-Mini-GGUF/dspark-Inkling-2-Mini-BF16.gguf\n\
+    \nenv -u LD_LIBRARY_PATH \"$BIN\" \\\n  -m \"$MODEL\" \\\n  -mm \"$MMPROJ\" \\\
+    \n  -md \"$DRAFT\" \\\n  --spec-type draft-dspark --spec-draft-n-max 2 --n-gpu-layers-draft\
+    \ 99 \\\n  -a local-model \\\n  --host 0.0.0.0 --port 8888 \\\n  --jinja \\\n\
+    \  -ngl 999 \\\n  -c 131072 \\\n  -b 2048 -ub 1024 -t 16 -np 1 \\\n  -fa on -ctk\
+    \ q8_0 -ctv q8_0 \\\n  --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0"
+  mmproj_accuracy: unreliable
+  task_accuracy: good
+  prompt_speed: 330.89
+  generation_speed: 24.25
+  speculative_decoding: true
+  favorite: false
+  mtp_generation_speed: 24.25
+  parameter_info: 26.2B, 3.4B active
+  notes: ''
