@@ -2272,15 +2272,27 @@
 - id: peonist-ai-halogen-qwen4-35b-a3b-ht4-b070b5
   name: peonist-ai/halogen-qwen4-35b-a3b-ht4
   model_url: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4
-  local_command: "podman run --rm -p 8888:8888 \\\n  --device /dev/kfd --device /dev/dri\
-    \ --group-add keep-groups \\\n  --ipc=host --ulimit memlock=-1:-1 \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn\
-    \ \\\n  -v ~/halogen-models-qwen4:/models:ro \\\n  -v ~/halogen-models-qwen4/tokenizer:/tokenizer:ro\
-    \ \\\n  ghcr.io/peonist-ai/halogen-flash-server:0.22.2"
+  local_command: "podman run --rm -it \\\n  --name halogen-flash-server \\\n  --pull=always\
+    \ \\\n  -p 0.0.0.0:8888:8888 \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\
+    \n  --group-add keep-groups \\\n  --ipc=host \\\n  --ulimit memlock=-1:-1 \\\n\
+    \  --cap-drop=NET_ADMIN \\\n  --cap-drop=NET_RAW \\\n  --security-opt seccomp=unconfined\
+    \ \\\n  --security-opt no-new-privileges \\\n  -v \"$HOME/halogen-models-qwen4:/models:ro\"\
+    \ \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \\\n  -e HALOGEN_API_PORT=8888\
+    \ \\\n  -e HALOGEN_VISION_TOWER=1 \\\n  -e HALOGEN_VISION_MAX_PIXELS=5000000 \\\
+    \n  -e HALOGEN_TOKENIZER=/models/tokenizer \\\n  -e HALOGEN_KV_SLOTS=4 \\\n  -e\
+    \ HALOGEN_KV_POOL_POSITIONS=524288 \\\n  -e HALOGEN_CTX=131072 \\\n  -e HALOGEN_PROMPT_CACHE=2\
+    \ \\\n  -e HALOGEN_MODEL_ID=local-model \\\n  ghcr.io/peonist-ai/halogen-flash-server:0.22.2"
   local_commands:
-  - "podman run --rm -p 8888:8888 \\\n  --device /dev/kfd --device /dev/dri --group-add\
-    \ keep-groups \\\n  --ipc=host --ulimit memlock=-1:-1 \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn\
-    \ \\\n  -v ~/halogen-models-qwen4:/models:ro \\\n  -v ~/halogen-models-qwen4/tokenizer:/tokenizer:ro\
-    \ \\\n  ghcr.io/peonist-ai/halogen-flash-server:0.22.2"
+  - "podman run --rm -it \\\n  --name halogen-flash-server \\\n  --pull=always \\\n\
+    \  -p 0.0.0.0:8888:8888 \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n \
+    \ --group-add keep-groups \\\n  --ipc=host \\\n  --ulimit memlock=-1:-1 \\\n \
+    \ --cap-drop=NET_ADMIN \\\n  --cap-drop=NET_RAW \\\n  --security-opt seccomp=unconfined\
+    \ \\\n  --security-opt no-new-privileges \\\n  -v \"$HOME/halogen-models-qwen4:/models:ro\"\
+    \ \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \\\n  -e HALOGEN_API_PORT=8888\
+    \ \\\n  -e HALOGEN_VISION_TOWER=1 \\\n  -e HALOGEN_VISION_MAX_PIXELS=5000000 \\\
+    \n  -e HALOGEN_TOKENIZER=/models/tokenizer \\\n  -e HALOGEN_KV_SLOTS=4 \\\n  -e\
+    \ HALOGEN_KV_POOL_POSITIONS=524288 \\\n  -e HALOGEN_CTX=131072 \\\n  -e HALOGEN_PROMPT_CACHE=2\
+    \ \\\n  -e HALOGEN_MODEL_ID=local-model \\\n  ghcr.io/peonist-ai/halogen-flash-server:0.22.2"
   mmproj_accuracy: untested
   task_accuracy: untested
   prompt_speed: 0
