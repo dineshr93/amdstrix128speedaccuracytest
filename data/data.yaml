@@ -2298,7 +2298,7 @@
   prompt_speed: 0
   generation_speed: 0
   speculative_decoding: false
-  favorite: false
+  favorite: true
   mtp_generation_speed: 0
   parameter_info: 35-A3B
   notes: ''
