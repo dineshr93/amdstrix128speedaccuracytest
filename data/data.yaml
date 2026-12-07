@@ -2293,10 +2293,10 @@
     \n  -e HALOGEN_TOKENIZER=/models/tokenizer \\\n  -e HALOGEN_KV_SLOTS=4 \\\n  -e\
     \ HALOGEN_KV_POOL_POSITIONS=524288 \\\n  -e HALOGEN_CTX=131072 \\\n  -e HALOGEN_PROMPT_CACHE=2\
     \ \\\n  -e HALOGEN_MODEL_ID=local-model \\\n  ghcr.io/peonist-ai/halogen-flash-server:0.22.2"
-  mmproj_accuracy: untested
-  task_accuracy: untested
-  prompt_speed: 0
-  generation_speed: 0
+  mmproj_accuracy: good
+  task_accuracy: good
+  prompt_speed: 3654.28
+  generation_speed: 70.64
   speculative_decoding: false
   favorite: true
   mtp_generation_speed: 0
