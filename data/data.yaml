@@ -2305,19 +2305,53 @@
 - id: unsloth-deepseek-v4-1-flash-1214-gguf-5ae67f
   name: unsloth/DeepSeek-V4.1-Flash-1214-GGUF
   model_url: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF/tree/main/UD-Q2_K_XL
-  local_command: '#rank0 workshop
-
-
-    podman run --rm -it   --name deepseek41-rank0   --userns=keep-id   --network host   --group-add
-    keep-groups   --device /dev/kfd   --device /dev/dri   -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma   -v
-    /dev/infiniband:/dev/infiniband:rw   -v /sys:/sys:ro   -v "$HOME/gufo-data:/models:ro"   -v
-    "$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro"   -v "$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro"   -v
-    /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro   ghcr.io/gufo-org/toolboxes/gufo-runtime:latest   gufo
-    serve llm     --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf     --served-model-name
-    local-model     --tp-world-size 2     --tp-rank 0     --tp-bind 0.0.0.0:18515     --tp-token-file
-    /run/gufo/tp-token     --tp-transport rdma     --tp-rdma-device usb4_rdma0     --tp-rdma-port
-    1     --tp-gid-index 1     --host 0.0.0.0     --port 8888     --context 512768'
+  local_command: "#rank0 workshop mtp\n\npodman run --rm -it \\\n  --name deepseek41-rank0\
+    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
+    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \\\n  gufo serve llm \\\
+    \n    --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative dspark \\\n  \
+    \  --dspark-model /models/models/deepseek41-q2/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf\
+    \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
+    \ 2 \\\n    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file\
+    \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n\
+    \    --port 8888 \\\n    --context 512768"
   local_commands:
+  - "#rank0 workshop mtp\n\npodman run --rm -it \\\n  --name deepseek41-rank0 \\\n\
+    \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
+    \ /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \\\n  gufo serve llm \\\
+    \n    --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative dspark \\\n  \
+    \  --dspark-model /models/models/deepseek41-q2/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf\
+    \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
+    \ 2 \\\n    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file\
+    \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n\
+    \    --port 8888 \\\n    --context 512768"
+  - "#rank1 workshops MTP\n\npodman run --rm -it \\\n  --name deepseek41-rank1 \\\n\
+    \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
+    \ /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \\\n  gufo serve llm \\\
+    \n    --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf\
+    \ \\\n    --speculative dspark \\\n    --dspark-model /models/models/deepseek41-q2/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf\
+    \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
+    \ 2 \\\n    --tp-rank 1 \\\n    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file\
+    \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --context 512768"
   - '#rank0 workshop
 
 
