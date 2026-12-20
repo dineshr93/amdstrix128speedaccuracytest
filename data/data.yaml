@@ -2380,8 +2380,8 @@
   task_accuracy: untested
   prompt_speed: 418
   generation_speed: 25
-  speculative_decoding: false
+  speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 0
+  mtp_generation_speed: 32.73
   parameter_info: 552B MoE (about 8B active for prefill, 16B for decode)
-  notes: ''
+  notes: "pp2048 | 757.98 \xB1 483.18"
