@@ -2378,7 +2378,7 @@
     1048576'
   mmproj_accuracy: not_available
   task_accuracy: good
-  prompt_speed: 418
+  prompt_speed: 703119.94
   generation_speed: 25
   speculative_decoding: true
   favorite: true
