@@ -2303,7 +2303,7 @@
   parameter_info: 35-A3B
   notes: ''
 - id: unsloth-deepseek-v4-1-flash-1214-gguf-5ae67f
-  name: unsloth/DeepSeek-V4.1-Flash-1214-GGUF
+  name: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF (alias: dsr0 & dsr1)'
   model_url: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF/tree/main/UD-Q2_K_XL
   local_command: "#rank0 workshop mtp\n\npodman run --rm -it \\\n  --name deepseek41-rank0\
     \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
