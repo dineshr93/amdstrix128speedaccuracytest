@@ -1923,7 +1923,7 @@
   parameter_info: 2B
   favorite: false
 - id: ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-fd1c74
-  name: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF
+  name: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF (ds41g)
   model_url: https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF
   local_command: '#uncensored IQ2_XSS + MTP
 
