@@ -2376,8 +2376,8 @@
     2     --tp-rank 1     --tp-peer 100.72.148.18:18515     --tp-token-file /run/gufo/tp-token     --tp-transport
     rdma     --tp-rdma-device usb4_rdma0     --tp-rdma-port 1     --tp-gid-index 1     --context
     512768'
-  mmproj_accuracy: untested
-  task_accuracy: untested
+  mmproj_accuracy: not_available
+  task_accuracy: good
   prompt_speed: 418
   generation_speed: 25
   speculative_decoding: true
