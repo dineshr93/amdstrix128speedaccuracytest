@@ -2270,7 +2270,7 @@
   parameter_info: 26.2B, 3.4B active
   notes: ''
 - id: peonist-ai-halogen-qwen4-35b-a3b-ht4-b070b5
-  name: peonist-ai/halogen-qwen4-35b-a3b-ht4
+  name: peonist-ai/halogen-qwen4-35b-a3b-ht4 (q4h)
   model_url: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4
   local_command: "podman run --rm -it \\\n  --name halogen-flash-server \\\n  --pull=always\
     \ \\\n  -p 0.0.0.0:8888:8888 \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\
