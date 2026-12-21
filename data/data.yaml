@@ -2407,7 +2407,7 @@
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
     \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --context 1048576\
     \ --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
-  mmproj_accuracy: not_available
+  mmproj_accuracy: good
   task_accuracy: good
   prompt_speed: 812828.4
   generation_speed: 25
