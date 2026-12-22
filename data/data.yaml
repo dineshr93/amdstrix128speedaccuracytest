@@ -2441,3 +2441,32 @@
   mtp_generation_speed: 39
   parameter_info: 30B
   notes: ''
+- id: nemochonk-nano-95b-a7b-preview-ud-q4-k-x-9f868b
+  name: NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_X
+  model_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  local_command: "podman run --rm -it \\\n  --name nemochonk-nano \\\n  --userns=keep-id:uid=1000,gid=1000\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --ulimit memlock=-1\
+    \ \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v /home/dinesh/.local/share/gufo/models/nemochonk-nano-95b-a7b-q4:/models:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0 \\\n  gufo serve llm \\\
+    \n    --model /models/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
+    \ /models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf \\\n    --mmproj /models/mmproj-BF16.gguf\
+    \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  local_commands:
+  - "podman run --rm -it \\\n  --name nemochonk-nano \\\n  --userns=keep-id:uid=1000,gid=1000\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --ulimit memlock=-1\
+    \ \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v /home/dinesh/.local/share/gufo/models/nemochonk-nano-95b-a7b-q4:/models:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0 \\\n  gufo serve llm \\\
+    \n    --model /models/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
+    \ /models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf \\\n    --mmproj /models/mmproj-BF16.gguf\
+    \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  mmproj_accuracy: good
+  task_accuracy: good
+  prompt_speed: 719721.36
+  generation_speed: 73.71
+  speculative_decoding: false
+  favorite: false
+  mtp_generation_speed: 0
+  parameter_info: 95B-A7B
+  notes: ''
