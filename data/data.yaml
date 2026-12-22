@@ -2466,7 +2466,7 @@
   prompt_speed: 719721.36
   generation_speed: 73.71
   speculative_decoding: true
-  favorite: false
+  favorite: true
   mtp_generation_speed: 73.71
   parameter_info: 95B-A7B
   notes: ''
