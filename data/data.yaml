@@ -2416,3 +2416,28 @@
   mtp_generation_speed: 32.73
   parameter_info: 552B MoE (about 8B active for prefill, 16B for decode)
   notes: "pp2048 | 757.98 \xB1 483.18"
+- id: muse-glimmer-1-5-30b-uncensored-q4-k-m-gguf-ab1574
+  name: Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf
+  model_url: https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF
+  local_command: "llama-server \\\n  -m Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf\
+    \ \\\n  -md dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf \\\n  --mmproj mmproj-Muse-Glimmer-1.5-30B-Uncensored-BF16.gguf\
+    \ \\\n  --image-max-tokens 4096 \\\n  --jinja -ngl 99 -fa on \\\n  -c 1048576\
+    \ -np 1 \\\n  --host 0.0.0.0 --port 8888 --alias local-model \\\n  --spec-draft-adaptive"
+  local_commands:
+  - "llama-server \\\n  -m Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf \\\n  -md dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf\
+    \ \\\n  --mmproj mmproj-Muse-Glimmer-1.5-30B-Uncensored-BF16.gguf \\\n  --image-max-tokens\
+    \ 4096 \\\n  --jinja -ngl 99 -fa on \\\n  -c 1048576 -np 1 \\\n  --host 0.0.0.0\
+    \ --port 8888 --alias local-model \\\n  --spec-draft-adaptive"
+  - "llama-serverv \\\n  -m Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf \\\n  -md\
+    \ dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf \\\n  --mmproj mmproj-Muse-Glimmer-1.5-30B-Uncensored-BF16.gguf\
+    \ \\\n  --image-max-tokens 4096 \\\n  --jinja -ngl 99 -fa on \\\n  -c 1048576\
+    \ -np 1 \\\n  --host 0.0.0.0 --port 8888 --alias local-model \\\n  --spec-draft-adaptive"
+  mmproj_accuracy: good
+  task_accuracy: good
+  prompt_speed: 470
+  generation_speed: 39
+  speculative_decoding: true
+  favorite: false
+  mtp_generation_speed: 39
+  parameter_info: 30B
+  notes: ''
