@@ -2442,7 +2442,7 @@
   parameter_info: 30B
   notes: ''
 - id: nemochonk-nano-95b-a7b-preview-ud-q4-k-x-9f868b
-  name: NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_X
+  name: NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_X (n95)
   model_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
   local_command: "podman run --rm -it \\\n  --name nemochonk-nano \\\n  --userns=keep-id:uid=1000,gid=1000\
     \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --ulimit memlock=-1\
