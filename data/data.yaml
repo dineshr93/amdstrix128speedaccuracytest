@@ -2320,7 +2320,8 @@
     \ 2 \\\n    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file\
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
     \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n\
-    \    --port 8888 \\\n    --context 1048576"
+    \    --port 8888 \\\n    --temp 1.0 \\\n    --top-p 1.0 \\\n    --n-predict 262144\
+    \ \\\n    --context 1048576"
   local_commands:
   - "#rank0 workshop mtp\n\npodman run --rm -it \\\n  --name deepseek41-rank0 \\\n\
     \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
@@ -2337,7 +2338,8 @@
     \ 2 \\\n    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file\
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
     \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n\
-    \    --port 8888 \\\n    --context 1048576"
+    \    --port 8888 \\\n    --temp 1.0 \\\n    --top-p 1.0 \\\n    --n-predict 262144\
+    \ \\\n    --context 1048576"
   - "#rank1 workshops MTP\n\npodman run --rm -it \\\n  --name deepseek41-rank1 \\\n\
     \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
     \ /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
@@ -2351,7 +2353,8 @@
     \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
     \ 2 \\\n    --tp-rank 1 \\\n    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file\
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
-    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --context 1048576"
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --temp 1.0 \\\n  \
+    \  --top-p 1.0 \\\n    --n-predict 262144 \\\n    --context 1048576"
   - '#rank0 workshop
 
 
@@ -2363,7 +2366,8 @@
     serve llm     --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf     --served-model-name
     local-model     --tp-world-size 2     --tp-rank 0     --tp-bind 0.0.0.0:18515     --tp-token-file
     /run/gufo/tp-token     --tp-transport rdma     --tp-rdma-device usb4_rdma0     --tp-rdma-port
-    1     --tp-gid-index 1     --host 0.0.0.0     --port 8888     --context 1048576'
+    1     --tp-gid-index 1     --host 0.0.0.0     --port 8888     --context 1048576
+    --temp 1.0 --top-p 1.0 --n-predict 262144'
   - '#rank1 workshops
 
 
@@ -2375,7 +2379,7 @@
     serve llm     --model /models/models/deepseek41-q2/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf     --tp-world-size
     2     --tp-rank 1     --tp-peer 100.72.148.18:18515     --tp-token-file /run/gufo/tp-token     --tp-transport
     rdma     --tp-rdma-device usb4_rdma0     --tp-rdma-port 1     --tp-gid-index 1     --context
-    1048576'
+    1048576 --temp 1.0 --top-p 1.0 --n-predict 262144'
   - "#rank0 workshop mtp vision\n\npodman run --rm -it \\\n  --name deepseek41-rank0\
     \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
     \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
@@ -2390,8 +2394,9 @@
     \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
     \ 2 \\\n    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file\
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
-    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n\
-    \    --port 8888 \\\n    --context 1048576 --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --temp 1.0 \\\n  \
+    \  --top-p 1.0 \\\n    --n-predict 262144 \\\n    --host 0.0.0.0 \\\n    --port\
+    \ 8888 \\\n    --context 1048576 --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
   - "#rank1 workshops MTP vision\n\npodman run --rm -it \\\n  --name deepseek41-rank1\
     \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
     \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
@@ -2405,8 +2410,8 @@
     \ \\\n    --sessions 1 \\\n    --cache-ram-bytes 2147483648 \\\n    --tp-world-size\
     \ 2 \\\n    --tp-rank 1 \\\n    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file\
     \ /run/gufo/tp-token \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0\
-    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --context 1048576\
-    \ --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
+    \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --temp 1.0 \\\n  \
+    \  --top-p 1.0 \\\n    --n-predict 262144 \\\n    --context 1048576 --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
   mmproj_accuracy: good
   task_accuracy: good
   prompt_speed: 812828.4
