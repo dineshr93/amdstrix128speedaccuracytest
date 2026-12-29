@@ -2529,10 +2529,10 @@
     \ 1 \\\n    --tp-gid-index 1"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 275547.79
+  prompt_speed: 315971.79
   generation_speed: 70.52
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 0
+  mtp_generation_speed: 70.52
   parameter_info: 177B
   notes: ''
