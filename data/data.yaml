@@ -2538,7 +2538,7 @@
   parameter_info: 177B
   notes: ''
 - id: hy4-1-flash-hy4-1-flash-q4-k-m-f53bc6
-  name: hy4.1-flash/Hy4.1-flash-Q4_K_M
+  name: hy4.1-flash/Hy4.1-flash-Q4_K_M g2hy0
   model_url: https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF
   local_command: "#rank 1\npodman run --rm -it \\\n  --name hy4-rank1 \\\n  --userns=keep-id\
     \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
