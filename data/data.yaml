@@ -2631,7 +2631,7 @@
   prompt_speed: 1053499.99
   generation_speed: 118.34
   speculative_decoding: true
-  favorite: false
+  favorite: true
   mtp_generation_speed: 118.34
   parameter_info: 35-A3B
   notes: 'Dflash2: 939854.16 / 116.51'
