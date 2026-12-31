@@ -2617,21 +2617,39 @@
     \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mmproj\
     \ /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions 2 \\\n \
     \   --host 0.0.0.0 \\\n    --port 8888"
-  - "#dflash2 with mmproj fastest\npodman run --rm -it \\\n  --name qwen4-35b-a3b\
+  - "#dflash2 with mmproj\npodman run --rm -it \\\n  --name qwen4-35b-a3b \\\n  --userns=keep-id\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
+    \n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge\
+    \ \\\n  gufo serve llm \\\n    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative dflash2 \\\n \
+    \   --dflash-model /models/models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf\
+    \ \\\n    --mmproj /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions\
+    \ 2 \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "#mtp with mmproj 0.46.0\npodman run --rm -it \\\n  --name qwen4-35b-a3b \\\n\
+    \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
+    \ /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n\
+    \  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\n  \
+    \  --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mmproj\
+    \ /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions 2 \\\n \
+    \   --host 0.0.0.0 \\\n    --port 8888"
+  - "#dflash2 with mmproj fastest 0.46.0\npodman run --rm -it \\\n  --name qwen4-35b-a3b\
     \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
     \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\"\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
-    \    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
     \ \\\n    --served-model-name local-model \\\n    --speculative dflash2 \\\n \
     \   --dflash-model /models/models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf\
     \ \\\n    --mmproj /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions\
     \ 2 \\\n    --host 0.0.0.0 \\\n    --port 8888"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 1053499.99
-  generation_speed: 118.34
+  prompt_speed: 939241.52
+  generation_speed: 131
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 118.34
+  mtp_generation_speed: 131
   parameter_info: 35-A3B
-  notes: 'Dflash2: 939854.16 / 116.51'
+  notes: 'Dflash2: 939854.16 / 116.51
+
+    Dflash2: 939241.52 / 131.00'
