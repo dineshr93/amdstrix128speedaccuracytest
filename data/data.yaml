@@ -2468,9 +2468,17 @@
     \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
     \ /models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf \\\n    --mmproj /models/mmproj-BF16.gguf\
     \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "podman run --rm -it \\\n  --name nemochonk-nano \\\n  --userns=keep-id:uid=1000,gid=1000\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --ulimit memlock=-1\
+    \ \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v /home/dinesh/.local/share/gufo/models/nemochonk-nano-95b-a7b-q4:/models:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
+    \n    --model /models/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
+    \ /models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf \\\n    --mmproj /models/mmproj-BF16.gguf\
+    \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 1346812
+  prompt_speed: 337539.98
   generation_speed: 73.71
   speculative_decoding: true
   favorite: true
