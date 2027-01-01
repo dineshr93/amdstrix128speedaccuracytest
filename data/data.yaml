@@ -2007,11 +2007,11 @@
     161072 --served-model-name=local-model --host 0.0.0.0 --port 8888 --stream-experts'
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 763661.01
+  prompt_speed: 847805.81
   generation_speed: 22.89
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 31.03
+  mtp_generation_speed: 32.7
   parameter_info: 197B
   notes: IQ2_XXS  690742.98 pp / 27.78 t/s high mode accurate image
 - id: qwen3-8-27b-talus-0042cf
