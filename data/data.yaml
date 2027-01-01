@@ -2670,27 +2670,28 @@
 - id: unsloth-qwen4-35b-a3b-gguf-gufo-628a38
   name: unsloth/Qwen4-35B-A3B-GGUF (gufo)
   model_url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL
-  local_command: "#mtp with mmproj fastest\npodman run --rm -it \\\n  --name qwen4-35b-a3b\
-    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
-    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\"\
+  local_command: "#mtp with mmproj fastest edge\npodman run --rm -it --pull=always\
+    \ \\\n  --name qwen4-35b-a3b \\\n  --userns=keep-id \\\n  --network host \\\n\
+    \  --group-add keep-groups \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n\
+    \  -v \"$HOME/gufo-data:/models:ro\" \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge\
+    \ \\\n  gufo serve llm \\\n    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mmproj\
+    \ /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions 2 \\\n \
+    \   --host 0.0.0.0 \\\n    --port 8888"
+  local_commands:
+  - "#mtp with mmproj fastest edge\npodman run --rm -it --pull=always \\\n  --name\
+    \ qwen4-35b-a3b \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add\
+    \ keep-groups \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\"\
     \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
     \    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
     \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mmproj\
     \ /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions 2 \\\n \
     \   --host 0.0.0.0 \\\n    --port 8888"
-  local_commands:
-  - "#mtp with mmproj fastest\npodman run --rm -it \\\n  --name qwen4-35b-a3b \\\n\
-    \  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
-    \ /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n\
-    \  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n    --model\
-    \ /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
-    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mmproj\
-    \ /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions 2 \\\n \
-    \   --host 0.0.0.0 \\\n    --port 8888"
-  - "#dflash2 with mmproj\npodman run --rm -it \\\n  --name qwen4-35b-a3b \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge\
-    \ \\\n  gufo serve llm \\\n    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
+  - "#dflash2 with mmproj edge\npodman run --rm -it --pull=always \\\n  --name qwen4-35b-a3b\
+    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
+    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data:/models:ro\"\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf\
     \ \\\n    --served-model-name local-model \\\n    --speculative dflash2 \\\n \
     \   --dflash-model /models/models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf\
     \ \\\n    --mmproj /models/models/qwen4-35b-a3b-q4/mmproj-BF16.gguf \\\n    --sessions\
