@@ -2489,15 +2489,15 @@
   name: 'Qwen3.8-Flash-Next UD-Q4_K_XL (Gufo usb4-rdma) (4 sessions) (aliases: g2qfn0
     & g2qfn1)'
   model_url: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
-  local_command: "#rank0\npodman run --rm -it \\\n  --name flash-next-rank0 \\\n \
-    \ --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
-    \ /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  local_command: "#rank0 edge\npodman run --pull=always --rm -it \\\n  --name flash-next-rank0\
+    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
+    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
     $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
     \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
     \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
     \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
     \ /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \\\n\
     \    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
@@ -2506,68 +2506,6 @@
     \   --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
     \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
   local_commands:
-  - "#rank0\npodman run --rm -it \\\n  --name flash-next-rank0 \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
-    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
-    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
-    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
-    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
-    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
-    \ /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \\\n\
-    \    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
-    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 0 \\\n\
-    \    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token \\\n \
-    \   --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
-    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
-  - "#rank1\npodman run --rm -it \\\n  --name flash-next-rank1 \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
-    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
-    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
-    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
-    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
-    \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
-    \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
-    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
-    \    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
-    \ \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
-    \ 1 \\\n    --tp-gid-index 1"
-  - "#rank0 0.46.0\npodman run --rm -it \\\n  --name flash-next-rank0 \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
-    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
-    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
-    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
-    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
-    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
-    \ /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \\\n\
-    \    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
-    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 0 \\\n\
-    \    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token \\\n \
-    \   --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
-    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
-  - "#rank1 0.46.0\npodman run --rm -it \\\n  --name flash-next-rank1 \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
-    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
-    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
-    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
-    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
-    \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
-    \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
-    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
-    \    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
-    \ \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
-    \ 1 \\\n    --tp-gid-index 1"
   - "#rank0 edge\npodman run --pull=always --rm -it \\\n  --name flash-next-rank0\
     \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
     \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
@@ -2593,6 +2531,68 @@
     \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
     \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
     \    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
+    \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
+    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
+    \    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
+    \ \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1"
+  - "#rank1 0.45.0\npodman run --rm -it \\\n  --name flash-next-rank1 \\\n  --userns=keep-id\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
+    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
+    \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
+    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
+    \    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
+    \ \\\n    --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1"
+  - "#rank0 0.45.0\npodman run --rm -it \\\n  --name flash-next-rank0 \\\n  --userns=keep-id\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
+    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
+    \ /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \\\n\
+    \    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
+    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 0 \\\n\
+    \    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token \\\n \
+    \   --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "#rank0 0.46.0\npodman run --rm -it \\\n  --name flash-next-rank0 \\\n  --userns=keep-id\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
+    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --speculative mtp \\\n    --mtp-model\
+    \ /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \\\n\
+    \    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
+    \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 0 \\\n\
+    \    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token \\\n \
+    \   --tp-transport rdma \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "#rank1 0.46.0\npodman run --rm -it \\\n  --name flash-next-rank1 \\\n  --userns=keep-id\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
+    \n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
+    $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
+    \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
     \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
     \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
     \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
