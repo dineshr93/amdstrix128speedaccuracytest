@@ -2488,11 +2488,11 @@
     \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 421629.47
-  generation_speed: 98.01
+  prompt_speed: 1236936.63
+  generation_speed: 104.72
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 98.01
+  mtp_generation_speed: 104.72
   parameter_info: 95B-A7B
   notes: ''
 - id: qwen3-8-flash-next-ud-q4-k-xl-gufo-usb4-rdma-0a1fbe
