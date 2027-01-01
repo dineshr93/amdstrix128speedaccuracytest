@@ -2222,7 +2222,7 @@
   mmproj_accuracy: good
   task_accuracy: good
   prompt_speed: 1870.95
-  generation_speed: 40.44
+  generation_speed: 42.44
   speculative_decoding: false
   favorite: true
   mtp_generation_speed: 0
