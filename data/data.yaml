@@ -2487,8 +2487,8 @@
     \ \\\n    --host 0.0.0.0 \\\n    --port 8888"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 337539.98
-  generation_speed: 73.71
+  prompt_speed: 421629.47
+  generation_speed: 98.01
   speculative_decoding: true
   favorite: true
   mtp_generation_speed: 90.04
