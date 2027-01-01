@@ -2305,9 +2305,10 @@
 - id: unsloth-deepseek-v4-1-flash-1214-gguf-5ae67f
   name: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF (alias: dsr0 dsr0v & dsr1 dsr1v)'
   model_url: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF/tree/main/UD-Q2_K_XL
-  local_command: "#rank0 workshop mtp vision\n\npodman run --rm -it \\\n  --name deepseek41-rank0\
-    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
-    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  local_command: "#rank0 workshop mtp vision edge\n\npodman run --rm -it --pull=always\
+    \ \\\n  --name deepseek41-rank0 \\\n  --userns=keep-id \\\n  --network host \\\
+    \n  --group-add keep-groups \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\
+    \n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
     $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
     \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
@@ -2323,9 +2324,9 @@
     \ \\\n    --top-p 1.0 \\\n    --max-tokens 262144 \\\n    --host 0.0.0.0 \\\n\
     \    --port 8888 \\\n    --context 1048576 --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
   local_commands:
-  - "#rank0 workshop mtp vision\n\npodman run --rm -it \\\n  --name deepseek41-rank0\
-    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
-    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  - "#rank0 workshop mtp vision edge\n\npodman run --rm -it --pull=always \\\n  --name\
+    \ deepseek41-rank0 \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add\
+    \ keep-groups \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
     $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
     \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
@@ -2340,9 +2341,9 @@
     \ \\\n    --tp-rdma-port 1 \\\n    --tp-gid-index 1 \\\n    --temperature 1.0\
     \ \\\n    --top-p 1.0 \\\n    --max-tokens 262144 \\\n    --host 0.0.0.0 \\\n\
     \    --port 8888 \\\n    --context 1048576 --mmproj /models/models/deepseek41-q2/mmproj-BF16.gguf"
-  - "#rank1 workshops MTP vision\n\npodman run --rm -it \\\n  --name deepseek41-rank1\
-    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
-    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  - "#rank1 workshops MTP vision edge\n\npodman run --rm -it --pull=always\\\n  --name\
+    \ deepseek41-rank1 \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add\
+    \ keep-groups \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -v /dev/infiniband:/dev/infiniband:rw \\\n  -v /sys:/sys:ro \\\n  -v \"\
     $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
     \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
