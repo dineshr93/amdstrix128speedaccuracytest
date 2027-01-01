@@ -2491,7 +2491,7 @@
   generation_speed: 98.01
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 90.04
+  mtp_generation_speed: 98.01
   parameter_info: 95B-A7B
   notes: ''
 - id: qwen3-8-flash-next-ud-q4-k-xl-gufo-usb4-rdma-0a1fbe
