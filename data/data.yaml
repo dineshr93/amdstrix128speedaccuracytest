@@ -2727,7 +2727,7 @@
   mmproj_accuracy: good
   task_accuracy: good
   prompt_speed: 939241.52
-  generation_speed: 131
+  generation_speed: 120.63
   speculative_decoding: true
   favorite: true
   mtp_generation_speed: 131
