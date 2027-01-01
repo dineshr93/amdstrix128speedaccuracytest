@@ -2591,8 +2591,8 @@
     $HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\"\
     \ \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
     \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.46.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/flash-next-q4/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf\
     \ \\\n    --speculative mtp \\\n    --mtp-model /models/models/flash-next-q4/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf\
     \ \\\n    --mmproj /models/models/flash-next-q4/mmproj-BF16.gguf \\\n    --sessions\
     \ 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n    --tp-rank 1 \\\n\
