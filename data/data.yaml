@@ -2670,11 +2670,11 @@
     \ 1 \\\n    --tp-gid-index 1"
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 604594.53
-  generation_speed: 36.55
+  prompt_speed: 299581.09
+  generation_speed: 41.36
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 36.55
+  mtp_generation_speed: 41.36
   parameter_info: 220B total (155.5B backbone + 63.5B Engram + ViT + drafter), 11.3B
     active text (+0.43B vision)
   notes: https://github.com/accemlcc/hy4-tp2-gufo-extension
