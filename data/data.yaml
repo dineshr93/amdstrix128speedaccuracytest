@@ -2621,31 +2621,47 @@
 - id: hy4-1-flash-hy4-1-flash-q4-k-m-f53bc6
   name: hy4.1-flash/Hy4.1-flash-Q4_K_M g2hy0 & g2hy1
   model_url: https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF
-  local_command: "#rank 1\npodman run --rm -it \\\n  --name hy4-rank1 \\\n  --userns=keep-id\
-    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\
-    \n  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  local_command: "#rank 0 edge\npodman run --rm -it --pull=always \\\n  --name hy4-rank0\
+    \ \\\n  --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\
+    \n  --device /dev/kfd \\\n  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n\
+    \  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -e GUFO_EXTENSIONS_DIR=/gufo-ext \\\n  -v /dev/infiniband:/dev/infiniband:rw\
     \ \\\n  -v /sys:/sys:ro \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/gufo-ext-hy4:/gufo-ext:ro\"\
     \ \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\" \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
     \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
-    \ \\\n    --mmproj /models/models/hy4.1-flash/mmproj-Hy4.1-flash-BF16.gguf \\\n\
-    \    --dfly-model /models/models/hy4.1-flash/hy4.1-flash-dfly21.safetensors \\\
-    \n    --sessions 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n   \
-    \ --tp-rank 1 \\\n    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --mmproj /models/models/hy4.1-flash/mmproj-Hy4.1-flash-BF16.gguf\
+    \ \\\n    --dfly-model /models/models/hy4.1-flash/hy4.1-flash-dfly21.safetensors\
+    \ \\\n    --sessions 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n\
+    \    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token\
     \ \\\n    --tp-transport tcp \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
-    \ 1 \\\n    --tp-gid-index 1"
+    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
   local_commands:
-  - "#rank 1\npodman run --rm -it \\\n  --name hy4-rank1 \\\n  --userns=keep-id \\\
-    \n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\n\
-    \  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+  - "#rank 0 edge\npodman run --rm -it --pull=always \\\n  --name hy4-rank0 \\\n \
+    \ --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
+    \ /dev/kfd \\\n  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
     \ \\\n  -e GUFO_EXTENSIONS_DIR=/gufo-ext \\\n  -v /dev/infiniband:/dev/infiniband:rw\
     \ \\\n  -v /sys:/sys:ro \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/gufo-ext-hy4:/gufo-ext:ro\"\
     \ \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\" \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
     \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
-    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
-    \n    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
+    \ \\\n    --served-model-name local-model \\\n    --mmproj /models/models/hy4.1-flash/mmproj-Hy4.1-flash-BF16.gguf\
+    \ \\\n    --dfly-model /models/models/hy4.1-flash/hy4.1-flash-dfly21.safetensors\
+    \ \\\n    --sessions 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n\
+    \    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token\
+    \ \\\n    --tp-transport tcp \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "#rank 1 edge\npodman run --rm -it --pull=always \\\n  --name hy4-rank1 \\\n \
+    \ --userns=keep-id \\\n  --network host \\\n  --group-add keep-groups \\\n  --device\
+    \ /dev/kfd \\\n  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -e GUFO_EXTENSIONS_DIR=/gufo-ext \\\n  -v /dev/infiniband:/dev/infiniband:rw\
+    \ \\\n  -v /sys:/sys:ro \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/gufo-ext-hy4:/gufo-ext:ro\"\
+    \ \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\" \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
     \ \\\n    --mmproj /models/models/hy4.1-flash/mmproj-Hy4.1-flash-BF16.gguf \\\n\
     \    --dfly-model /models/models/hy4.1-flash/hy4.1-flash-dfly21.safetensors \\\
     \n    --sessions 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n   \
@@ -2667,6 +2683,21 @@
     \    --tp-rank 0 \\\n    --tp-bind 0.0.0.0:18515 \\\n    --tp-token-file /run/gufo/tp-token\
     \ \\\n    --tp-transport tcp \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
     \ 1 \\\n    --tp-gid-index 1 \\\n    --host 0.0.0.0 \\\n    --port 8888"
+  - "#rank 1\npodman run --rm -it \\\n  --name hy4-rank1 \\\n  --userns=keep-id \\\
+    \n  --network host \\\n  --group-add keep-groups \\\n  --device /dev/kfd \\\n\
+    \  --device /dev/dri \\\n  --ulimit memlock=-1:-1 \\\n  -e IBV_DRIVERS=/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma\
+    \ \\\n  -e GUFO_EXTENSIONS_DIR=/gufo-ext \\\n  -v /dev/infiniband:/dev/infiniband:rw\
+    \ \\\n  -v /sys:/sys:ro \\\n  -v \"$HOME/gufo-data:/models:ro\" \\\n  -v \"$HOME/gufo-ext-hy4:/gufo-ext:ro\"\
+    \ \\\n  -v \"$HOME/.config/gufo/tp-token:/run/gufo/tp-token:ro\" \\\n  -v \"$HOME/lib/usb4-rdma/libusb4_rdma-rdmav65.so:/nix/store/f09jjwmjlls00bs4h7izq0a9c4p6k5h9-rdma-core-65.0/lib/libibverbs/libusb4_rdma-rdmav65.so:ro\"\
+    \ \\\n  -v /etc/libibverbs.d/usb4_rdma.driver:/etc/libibverbs.d/usb4_rdma.driver:ro\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0 \\\n  gufo serve llm \\\
+    \n    --model /models/models/hy4.1-flash/Hy4.1-flash-Q4_K_M-00001-of-00002.gguf\
+    \ \\\n    --mmproj /models/models/hy4.1-flash/mmproj-Hy4.1-flash-BF16.gguf \\\n\
+    \    --dfly-model /models/models/hy4.1-flash/hy4.1-flash-dfly21.safetensors \\\
+    \n    --sessions 4 \\\n    --context 262144 \\\n    --tp-world-size 2 \\\n   \
+    \ --tp-rank 1 \\\n    --tp-peer 100.72.148.18:18515 \\\n    --tp-token-file /run/gufo/tp-token\
+    \ \\\n    --tp-transport tcp \\\n    --tp-rdma-device usb4_rdma0 \\\n    --tp-rdma-port\
+    \ 1 \\\n    --tp-gid-index 1"
   mmproj_accuracy: good
   task_accuracy: good
   prompt_speed: 604594.53
