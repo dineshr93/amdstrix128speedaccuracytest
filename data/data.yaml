@@ -2416,11 +2416,11 @@
     1048576 --temperature 1.0 --top-p 1.0 --max-tokens 262144'
   mmproj_accuracy: good
   task_accuracy: good
-  prompt_speed: 812828.4
+  prompt_speed: 768775.72
   generation_speed: 25
   speculative_decoding: true
   favorite: true
-  mtp_generation_speed: 32.73
+  mtp_generation_speed: 41.63
   parameter_info: ~763B total 552B backbone + 196B Engram 8B active prefill / 16B
     decode
   notes: "pp2048 | 757.98 \xB1 483.18"
