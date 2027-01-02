@@ -2735,3 +2735,50 @@
   notes: 'Dflash2: 939854.16 / 116.51
 
     Dflash2: 939241.52 / 131.00'
+- id: muse-glimmer-1-5-d394dc
+  name: muse-glimmer-1.5
+  model_url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/  and https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant
+  local_command: "podman run --rm -it --pull=always \\\n  --name muse-glimmer-1.5\
+    \ \\\n  --userns=keep-id:uid=1000,gid=1000 \\\n  --network host \\\n  --group-add\
+    \ keep-groups \\\n  --ulimit memlock=-1 \\\n  --device /dev/kfd \\\n  --device\
+    \ /dev/dri \\\n  -v \"$HOME/gufo-data/models/muse-glimmer-1.5-int4:/model:ro\"\
+    \ \\\n  -v \"$HOME/gufo-data/models/muse-glimmer-1.5-int4-assistant:/assistant:ro\"\
+    \ \\\n  -v \"$HOME/gufo-ext-hy4:/extensions\" \\\n  -e GUFO_EXTENSIONS_DIR=/extensions\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /model \\\n    --served-model-name local-model \\\n    --speculative\
+    \ dflash2 \\\n    --dflash-model /assistant \\\n    --context 262144 \\\n    --host\
+    \ 0.0.0.0 \\\n    --port 8888"
+  local_commands:
+  - "podman run --rm -it --pull=always \\\n  --name muse-glimmer-1.5 \\\n  --userns=keep-id:uid=1000,gid=1000\
+    \ \\\n  --network host \\\n  --group-add keep-groups \\\n  --ulimit memlock=-1\
+    \ \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  -v \"$HOME/gufo-data/models/muse-glimmer-1.5-int4:/model:ro\"\
+    \ \\\n  -v \"$HOME/gufo-data/models/muse-glimmer-1.5-int4-assistant:/assistant:ro\"\
+    \ \\\n  -v \"$HOME/gufo-ext-hy4:/extensions\" \\\n  -e GUFO_EXTENSIONS_DIR=/extensions\
+    \ \\\n  ghcr.io/gufo-org/toolboxes/gufo-runtime:edge \\\n  gufo serve llm \\\n\
+    \    --model /model \\\n    --served-model-name local-model \\\n    --speculative\
+    \ dflash2 \\\n    --dflash-model /assistant \\\n    --context 262144 \\\n    --host\
+    \ 0.0.0.0 \\\n    --port 8888"
+  mmproj_accuracy: good
+  task_accuracy: good
+  prompt_speed: 1017973.8
+  generation_speed: 318.13
+  speculative_decoding: true
+  favorite: false
+  mtp_generation_speed: 318.13
+  parameter_info: 30B
+  notes: "MODEL_DIR=\"$HOME/gufo-data/models/muse-glimmer-1.5-int4\"\nmkdir -p \"\
+    $MODEL_DIR\"\ncd \"$MODEL_DIR\"\n\nBASE=\"https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/resolve/a40eef960bfbb0afd41ced4ba1fc168f46d968bf\"\
+    \n\nFILES=(\n  \"model-00001-of-00004.safetensors\"\n  \"model-00002-of-00004.safetensors\"\
+    \n  \"model-00003-of-00004.safetensors\"\n  \"model-00004-of-00004.safetensors\"\
+    \n  \"model.safetensors.index.json\"\n  \"config.json\"\n  \"generation_config.json\"\
+    \n  \"packed_quant_config.json\"\n  \"qat_quantization_spec.json\"\n  \"processor_config.json\"\
+    \n  \"tokenizer.json\"\n  \"tokenizer_config.json\"\n  \"chat_template.jinja\"\
+    \n  \"LICENSE\"\n  \"README.md\"\n  \"USAGE_POLICY.md\"\n)\n\nfor FILE in \"${FILES[@]}\"\
+    ; do\n  aria2c -x 16 -s 16 -k 1M --continue=true \\\n    \"$BASE/$FILE\" \\\n\
+    \    -o \"$FILE\"\ndone\n\n\nMODEL_DIR=\"$HOME/gufo-data/models/muse-glimmer-1.5-int4-assistant\"\
+    \nmkdir -p \"$MODEL_DIR\"\ncd \"$MODEL_DIR\"\n\nREPO=\"meta-models/Muse-Glimmer-1.5-30B-INT4-assistant\"\
+    \nREV=\"1966a87abdb368b106ae19d1382667ecf6d0b928\"\nBASE=\"https://huggingface.co/$REPO/resolve/$REV\"\
+    \n\ncurl -fsSL \"https://huggingface.co/api/models/$REPO/tree/$REV?recursive=true&expand=false\"\
+    \ |\n  jq -r '.[] | select(.type == \"file\") | .path' |\n  while IFS= read -r\
+    \ FILE; do\n    aria2c -x 16 -s 16 -k 1M --continue=true \\\n      \"$BASE/$FILE\"\
+    \ \\\n      -o \"$FILE\"\n  done"
