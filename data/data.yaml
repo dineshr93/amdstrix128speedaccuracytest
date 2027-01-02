@@ -2775,7 +2775,7 @@
     \n  \"tokenizer.json\"\n  \"tokenizer_config.json\"\n  \"chat_template.jinja\"\
     \n  \"LICENSE\"\n  \"README.md\"\n  \"USAGE_POLICY.md\"\n)\n\nfor FILE in \"${FILES[@]}\"\
     ; do\n  aria2c -x 16 -s 16 -k 1M --continue=true \\\n    \"$BASE/$FILE\" \\\n\
-    \    -o \"$FILE\"\ndone\n\n\nMODEL_DIR=\"$HOME/gufo-data/models/muse-glimmer-1.5-int4-assistant\"\
+    \    -o \"$FILE\"\ndone\n\n#dflash\nMODEL_DIR=\"$HOME/gufo-data/models/muse-glimmer-1.5-int4-assistant\"\
     \nmkdir -p \"$MODEL_DIR\"\ncd \"$MODEL_DIR\"\n\nREPO=\"meta-models/Muse-Glimmer-1.5-30B-INT4-assistant\"\
     \nREV=\"1966a87abdb368b106ae19d1382667ecf6d0b928\"\nBASE=\"https://huggingface.co/$REPO/resolve/$REV\"\
     \n\ncurl -fsSL \"https://huggingface.co/api/models/$REPO/tree/$REV?recursive=true&expand=false\"\
