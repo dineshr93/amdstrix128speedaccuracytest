@@ -2763,7 +2763,7 @@
   prompt_speed: 1017973.8
   generation_speed: 318.13
   speculative_decoding: true
-  favorite: false
+  favorite: true
   mtp_generation_speed: 318.13
   parameter_info: 30B
   notes: "MODEL_DIR=\"$HOME/gufo-data/models/muse-glimmer-1.5-int4\"\nmkdir -p \"\
